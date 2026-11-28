@@ -1,0 +1,17 @@
+# "Scoreboard" theme: cricket-whites cream, pitch green, leather-ball red accent (used in app/ui.py CSS).
+[theme]
+base = "light"
+primaryColor = "#1E6B47"
+backgroundColor = "#F6F4EE"
+secondaryBackgroundColor = "#ECE8DD"
+textColor = "#1C2B25"
+borderColor = "#DCD6C8"
+linkColor = "#1E6B47"
+baseRadius = "10px"
+showWidgetBorder = true
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Barlow Condensed:https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap"
+codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+
+[client]
+toolbarMode = "minimal"

@@ -1,0 +1,46 @@
+|--- target <= 159.50
+|   |--- target <= 126.50
+|   |   |--- target <= 101.50
+|   |   |   |--- target <= 93.50
+|   |   |   |   |--- weights: [1.00, 222.00] class: 1
+|   |   |   |--- target >  93.50
+|   |   |   |   |--- weights: [9.00, 77.00] class: 1
+|   |   |--- target >  101.50
+|   |   |   |--- venue_avg_first_innings <= 129.05
+|   |   |   |   |--- weights: [39.00, 40.00] class: 1
+|   |   |   |--- venue_avg_first_innings >  129.05
+|   |   |   |   |--- weights: [56.00, 323.00] class: 1
+|   |--- target >  126.50
+|   |   |--- venue_avg_first_innings <= 139.71
+|   |   |   |--- first_innings_run_rate <= 7.39
+|   |   |   |   |--- weights: [72.00, 72.00] class: 0
+|   |   |   |--- first_innings_run_rate >  7.39
+|   |   |   |   |--- weights: [60.00, 22.00] class: 0
+|   |   |--- venue_avg_first_innings >  139.71
+|   |   |   |--- first_innings_run_rate <= 7.16
+|   |   |   |   |--- weights: [119.00, 330.00] class: 1
+|   |   |   |--- first_innings_run_rate >  7.16
+|   |   |   |   |--- weights: [197.00, 297.00] class: 1
+|--- target >  159.50
+|   |--- target <= 179.50
+|   |   |--- venue_avg_first_innings <= 154.31
+|   |   |   |--- head_to_head_win_pct <= 0.60
+|   |   |   |   |--- weights: [210.00, 80.00] class: 0
+|   |   |   |--- head_to_head_win_pct >  0.60
+|   |   |   |   |--- weights: [44.00, 43.00] class: 0
+|   |   |--- venue_avg_first_innings >  154.31
+|   |   |   |--- first_innings_run_rate <= 8.22
+|   |   |   |   |--- weights: [49.00, 81.00] class: 1
+|   |   |   |--- first_innings_run_rate >  8.22
+|   |   |   |   |--- weights: [170.00, 130.00] class: 0
+|   |--- target >  179.50
+|   |   |--- first_innings_run_rate <= 10.28
+|   |   |   |--- competition_IPL <= 0.50
+|   |   |   |   |--- weights: [357.00, 86.00] class: 0
+|   |   |   |--- competition_IPL >  0.50
+|   |   |   |   |--- weights: [145.00, 92.00] class: 0
+|   |   |--- first_innings_run_rate >  10.28
+|   |   |   |--- venue_avg_first_innings <= 157.69
+|   |   |   |   |--- weights: [132.00, 6.00] class: 0
+|   |   |   |--- venue_avg_first_innings >  157.69
+|   |   |   |   |--- weights: [149.00, 29.00] class: 0

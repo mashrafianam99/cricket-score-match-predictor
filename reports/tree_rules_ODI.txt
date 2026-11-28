@@ -1,0 +1,43 @@
+|--- target <= 231.50
+|   |--- target <= 198.50
+|   |   |--- target <= 152.50
+|   |   |   |--- weights: [0.00, 165.00] class: 1
+|   |   |--- target >  152.50
+|   |   |   |--- venue_avg_first_innings <= 232.04
+|   |   |   |   |--- weights: [16.00, 76.00] class: 1
+|   |   |   |--- venue_avg_first_innings >  232.04
+|   |   |   |   |--- weights: [8.00, 130.00] class: 1
+|   |--- target >  198.50
+|   |   |--- head_to_head_win_pct <= 0.55
+|   |   |   |--- chasing_team_strength <= 0.59
+|   |   |   |   |--- weights: [56.00, 51.00] class: 0
+|   |   |   |--- chasing_team_strength >  0.59
+|   |   |   |   |--- weights: [17.00, 47.00] class: 1
+|   |   |--- head_to_head_win_pct >  0.55
+|   |   |   |--- venue_avg_first_innings <= 227.74
+|   |   |   |   |--- weights: [11.00, 41.00] class: 1
+|   |   |   |--- venue_avg_first_innings >  227.74
+|   |   |   |   |--- weights: [7.00, 102.00] class: 1
+|--- target >  231.50
+|   |--- head_to_head_win_pct <= 0.55
+|   |   |--- first_innings_run_rate <= 5.99
+|   |   |   |--- head_to_head_win_pct <= 0.31
+|   |   |   |   |--- weights: [162.00, 51.00] class: 0
+|   |   |   |--- head_to_head_win_pct >  0.31
+|   |   |   |   |--- weights: [170.00, 123.00] class: 0
+|   |   |--- first_innings_run_rate >  5.99
+|   |   |   |--- target <= 351.50
+|   |   |   |   |--- weights: [217.00, 38.00] class: 0
+|   |   |   |--- target >  351.50
+|   |   |   |   |--- weights: [96.00, 3.00] class: 0
+|   |--- head_to_head_win_pct >  0.55
+|   |   |--- target <= 287.50
+|   |   |   |--- chasing_team_strength <= 0.47
+|   |   |   |   |--- weights: [37.00, 40.00] class: 1
+|   |   |   |--- chasing_team_strength >  0.47
+|   |   |   |   |--- weights: [53.00, 109.00] class: 1
+|   |   |--- target >  287.50
+|   |   |   |--- first_innings_wickets_lost <= 7.50
+|   |   |   |   |--- weights: [73.00, 27.00] class: 0
+|   |   |   |--- first_innings_wickets_lost >  7.50
+|   |   |   |   |--- weights: [30.00, 36.00] class: 1

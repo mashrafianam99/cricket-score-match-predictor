@@ -1,0 +1,19 @@
+# Cricsheet downloads and derived tables: ~1.1 GB, regenerate with the pipeline in README
+data/raw/
+data/processed/
+
+# Python / test caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Browser-testing screenshots and logs
+.playwright-mcp/
+
+# Local environments and editor files
+.venv/
+venv/
+.env
+.vscode/
+.idea/
