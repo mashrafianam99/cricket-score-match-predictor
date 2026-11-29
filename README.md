@@ -8,6 +8,8 @@ University AI project. Machine learning on historical men's cricket — **T20** 
 
 Each format has its own models (a 50-over total is a different quantity from a 20-over one). Two front ends use the same models: a **Streamlit app** (local) and a **web version** (FastAPI + static page, deployable to Vercel). Both have a T20/ODI switch, light and dark themes, bundled fonts (work offline) and phone layouts. Full spec: `cricket-score-match-predictor.md`.
 
+**Live:** https://cricket-score-match-predictor.vercel.app · **One-page overview:** [`docs/project-overview.pdf`](docs/project-overview.pdf) (frontend, backend, models and how they fit together).
+
 ## Setup and run
 
 Python 3.10+ (tested on 3.13).
@@ -57,6 +59,8 @@ If a download fails, put the zips from https://cricsheet.org/downloads/ (`ipl_ma
 ### Deploying the web version (Vercel)
 
 Streamlit needs a long-running server, so Vercel hosts the web version instead: `index.py` runs as a Python function, `public/` is served by the CDN. `requirements.txt` pins the library versions the models were saved with (scikit-learn 1.9.1, pandas 2.3.3, numpy 2.4.2); `.python-version` selects Python 3.13; `vercel.json` keeps the app, notebooks and tests out of the function bundle. The only data file it needs, `data/processed/matches_clean.csv` (1.8 MB), is committed. If you retrain with different library versions, update the pins before deploying.
+
+The Vercel project is connected to this GitHub repository: every push to `main` deploys to production, and other branches get a preview URL. API documentation is served at `/api/docs`.
 
 ## Data and scope
 
