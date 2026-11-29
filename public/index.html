@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cricket Score &amp; Outcome Predictor</title>
+  <meta name="description" content="Project a first-innings total, estimate the chasing side's chances and find similar past innings — T20 (IPL, BPL, T20I) and ODI.">
+  <meta name="theme-color" content="#0F2E22">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏏</text></svg>">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-eyebrow">Men's cricket · machine learning</div>
+    <h1>Cricket Score &amp; Outcome Predictor</h1>
+    <p class="hero-sub">Project a first-innings total, estimate the chasing side's chances, and find the most
+      similar situations in ball-by-ball history.</p>
+    <div class="chips" id="chips"></div>
+  </header>
+
+  <div class="segmented" role="group" aria-label="Format">
+    <button type="button" data-fmt="T20" aria-pressed="true">T20 · IPL, BPL, T20I</button>
+    <button type="button" data-fmt="ODI" aria-pressed="false">ODI</button>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Tools">
+    <button type="button" role="tab" id="tab-score" aria-controls="panel-score" aria-selected="true">Score</button>
+    <button type="button" role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false" tabindex="-1">Win chance</button>
+    <button type="button" role="tab" id="tab-similar" aria-controls="panel-similar" aria-selected="false" tabindex="-1">Similar</button>
+    <button type="button" role="tab" id="tab-analysis" aria-controls="panel-analysis" aria-selected="false" tabindex="-1">Analysis</button>
+  </nav>
+
+  <div id="status" role="alert"></div>
+
+  <!-- Score -->
+  <section class="panel split" id="panel-score" role="tabpanel" aria-labelledby="tab-score">
+    <form class="form" id="form-score" onsubmit="return false">
+      <div class="eyebrow">Match</div>
+      <div class="row wide-right">
+        <label>Competition <select name="competition"></select></label>
+        <label>Venue <select name="venue"></select></label>
+      </div>
+      <div class="row">
+        <label>Batting team <select name="batting"></select></label>
+        <label>Bowling team <select name="bowling"></select></label>
+      </div>
+      <div class="eyebrow">Situation</div>
+      <div class="row" style="--cols:3">
+        <label>After over <select name="over"></select></label>
+        <label>Score <input type="number" name="runs" min="0" inputmode="numeric"></label>
+        <label>Wickets <input type="number" name="wickets" min="0" max="9" inputmode="numeric"></label>
+      </div>
+      <div class="row">
+        <label>Runs, last 5 overs <input type="number" name="runs_last_5" min="0" inputmode="numeric"></label>
+        <label>Wickets, last 5 overs <input type="number" name="wickets_last_5" min="0" inputmode="numeric"></label>
+      </div>
+    </form>
+    <div aria-live="polite">
+      <div id="score-board"></div>
+      <p class="caption" id="score-caption"></p>
+    </div>
+  </section>
+
+  <!-- Win chance -->
+  <section class="panel split" id="panel-win" role="tabpanel" aria-labelledby="tab-win" hidden>
+    <form class="form" id="form-win" onsubmit="return false">
+      <div class="eyebrow">Match</div>
+      <div class="row wide-right">
+        <label>Competition <select name="competition"></select></label>
+        <label>Venue <select name="venue"></select></label>
+      </div>
+      <div class="row">
+        <label>Batting first <select name="batting_first"></select></label>
+        <label>Chasing <select name="chasing"></select></label>
+      </div>
+      <div class="eyebrow">First innings</div>
+      <div class="row" style="--cols:3">
+        <label>Score <input type="number" name="score" min="30" inputmode="numeric"></label>
+        <label>Wickets <input type="number" name="wickets" min="0" max="10" inputmode="numeric"></label>
+        <label>Overs <input type="number" name="overs" min="1" step="0.1" inputmode="decimal"></label>
+      </div>
+      <p class="hint" id="overs-hint"></p>
+      <div class="eyebrow">Toss</div>
+      <div class="row">
+        <label>Won by <select name="toss_winner"></select></label>
+        <label>Chose to <select name="toss_decision"><option>field</option><option>bat</option></select></label>
+      </div>
+    </form>
+    <div aria-live="polite">
+      <div id="win-warning"></div>
+      <div id="win-board"></div>
+      <div id="win-steps"></div>
+    </div>
+  </section>
+
+  <!-- Similar situations -->
+  <section class="panel" id="panel-similar" role="tabpanel" aria-labelledby="tab-similar" hidden>
+    <div class="note" id="similar-note"></div>
+    <label>Number of similar innings (k): <output id="k-value"></output>
+      <input type="range" id="k" min="3" max="30">
+    </label>
+    <div id="similar-warning"></div>
+    <div class="stats" id="similar-stats"></div>
+    <div class="table-wrap"><table id="similar-table"></table></div>
+  </section>
+
+  <!-- Analysis -->
+  <section class="panel" id="panel-analysis" role="tabpanel" aria-labelledby="tab-analysis" hidden>
+    <h2 id="analysis-title"></h2>
+    <p class="caption">Each model was tuned on earlier seasons and evaluated once on these matches.</p>
+    <div class="eyebrow">Task A · score error (MAE, runs — lower is better)</div>
+    <div class="table-wrap"><table id="mae-table"></table></div>
+    <div class="eyebrow">Task B · chasing-team win (higher is better)</div>
+    <div class="table-wrap"><table id="cls-table"></table></div>
+    <div id="figures"></div>
+  </section>
+
+  <footer class="footer">Data: ball-by-ball match data from <a href="https://cricsheet.org">Cricsheet</a>, used under the
+    Open Data Commons Attribution License (ODC-By). Predictions are for education only — not for betting.
+    · <a href="/api/docs">API</a></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

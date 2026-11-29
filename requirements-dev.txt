@@ -1,0 +1,10 @@
+-r requirements.txt
+matplotlib
+seaborn
+plotly
+streamlit
+pytest
+httpx
+uvicorn
+jupyter
+requests

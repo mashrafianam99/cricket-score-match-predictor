@@ -15,6 +15,8 @@ CSS = """
   --pitch: #1E6B47; --pitch-dark: #0F2E22; --pitch-soft: #E3EFE8;
   --leather: #B4232A; --leather-soft: #F6E3E1;
   --ink: #1C2B25; --muted: #5B6B63; --line: #DCD6C8; --card: #FFFFFF; --cream: #F6F4EE;
+  --track: #F0EDE4; --band: rgba(30,107,71,.28); --base-band: #C9C2B2; --base-dot: #8C8A80;
+  --shadow: rgba(28,43,37,.05);
   --display: "Barlow Condensed", "Arial Narrow", sans-serif;
 }
 .block-container { max-width: 1180px; padding-top: 1.5rem; padding-bottom: 3rem; }
@@ -22,7 +24,7 @@ CSS = """
 
 /* Hero band: dark pitch with mowing stripes */
 .hero { position: relative; overflow: hidden; border-radius: 18px; padding: 26px 30px 24px; margin-bottom: 18px;
-  background: linear-gradient(135deg, var(--pitch-dark) 0%, var(--pitch) 100%); color: #F6F4EE; }
+  background: linear-gradient(135deg, #0F2E22 0%, #1E6B47 100%); color: #F6F4EE; }
 .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 46px, transparent 46px 92px); }
 .hero > * { position: relative; z-index: 1; }
@@ -42,7 +44,7 @@ CSS = """
 .eyebrow { font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
   color: var(--muted); margin-bottom: 2px; }
 .board { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px;
-  box-shadow: 0 1px 2px rgba(28,43,37,.04), 0 8px 24px rgba(28,43,37,.05); margin: 6px 0 12px; color: var(--ink); }
+  box-shadow: 0 1px 2px var(--shadow), 0 8px 24px var(--shadow); margin: 6px 0 12px; color: var(--ink); }
 .big { font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 9vw, 4.6rem); line-height: .95;
   color: var(--pitch); font-variant-numeric: tabular-nums; }
 .sub { color: var(--muted); font-size: .92rem; margin-top: 4px; }
@@ -56,13 +58,13 @@ CSS = """
 .forest { margin-top: 18px; display: grid; gap: 10px; }
 .pred-row { display: grid; grid-template-columns: minmax(110px, 190px) 1fr 52px; align-items: center; gap: 12px; }
 .pr-name { font-size: .9rem; font-weight: 500; }
-.pr-track { position: relative; height: 14px; background: #F0EDE4; border-radius: 999px; }
-.pr-band { position: absolute; top: 3px; height: 8px; border-radius: 999px; background: rgba(30,107,71,.28); }
+.pr-track { position: relative; height: 14px; background: var(--track); border-radius: 999px; }
+.pr-band { position: absolute; top: 3px; height: 8px; border-radius: 999px; background: var(--band); }
 .pr-dot { position: absolute; top: -2px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
-  background: var(--pitch); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--pitch); }
+  background: var(--pitch); border: 3px solid var(--card); box-shadow: 0 0 0 1px var(--pitch); }
 .pred-row.main .pr-name { font-weight: 700; color: var(--pitch); }
-.pred-row.baseline .pr-band { background: repeating-linear-gradient(90deg, #C9C2B2 0 6px, transparent 6px 10px); }
-.pred-row.baseline .pr-dot { background: #8C8A80; box-shadow: 0 0 0 1px #8C8A80; }
+.pred-row.baseline .pr-band { background: repeating-linear-gradient(90deg, var(--base-band) 0 6px, transparent 6px 10px); }
+.pred-row.baseline .pr-dot { background: var(--base-dot); box-shadow: 0 0 0 1px var(--base-dot); }
 .pred-row.baseline .pr-name { color: var(--muted); }
 .pr-val { font-family: var(--display); font-weight: 700; font-size: 1.35rem; text-align: right;
   font-variant-numeric: tabular-nums; }
@@ -87,8 +89,8 @@ CSS = """
 .win-bar { display: flex; height: 30px; border-radius: 8px; overflow: hidden; font-weight: 700; font-size: .85rem;
   font-variant-numeric: tabular-nums; color: #fff; }
 .win-bar span { display: flex; align-items: center; padding: 0 10px; white-space: nowrap; min-width: 0; }
-.win-bar .b { background: var(--leather); }
-.win-bar .c { background: var(--pitch); justify-content: flex-end; }
+.win-bar .b { background: #B4232A; }  /* white text needs the dark shade in both themes */
+.win-bar .c { background: #1E6B47; justify-content: flex-end; }
 
 /* Decision path */
 .steps { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; counter-reset: step; }
@@ -135,8 +137,19 @@ def html(markup: str) -> None:
     st.markdown(markup, unsafe_allow_html=True)
 
 
+# Same tokens for Streamlit's dark theme; --pitch-dark doubles as "text on a soft green surface".
+DARK_CSS = """<style>:root {
+  --pitch: #4FBF86; --pitch-dark: #CFEBDC; --pitch-soft: #17352A;
+  --leather: #E8676C; --leather-soft: #3A1D1F;
+  --ink: #E8EDE9; --muted: #9AAAA2; --line: #2A3832; --card: #141D19; --cream: #1B2722;
+  --track: #22302A; --band: rgba(79,191,134,.30); --base-band: #4A564F; --base-dot: #8D9A93;
+  --shadow: rgba(0,0,0,.25);
+}</style>"""
+
+
 def inject_css() -> None:
-    html(CSS)
+    """Page CSS; the dark token set is added when the viewer's Streamlit theme is dark."""
+    html(CSS + (DARK_CSS if st.context.theme.type == "dark" else ""))
 
 
 def hero(fmt: str, n_matches: int, competitions: list[str], overs: int) -> None:

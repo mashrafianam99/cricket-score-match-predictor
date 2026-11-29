@@ -9,6 +9,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.colors import to_rgb
 import pandas as pd
 from sklearn.base import clone
 from sklearn.linear_model import LogisticRegression
@@ -17,6 +18,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.tree import DecisionTreeClassifier, export_text, plot_tree
 
+from plot_style import LEATHER, PITCH
 from baselines import always_chasing_wins, majority_class
 from config import FIGURES_DIR, FORMATS, MODELS_DIR, PROCESSED_DIR, ROOT, SEED, format_dir
 from evaluate import classification_metrics, plot_k_curve, save_results, time_split, tune
@@ -53,14 +55,28 @@ def baseline_rows(split: str, part: pd.DataFrame, fit_on: pd.DataFrame) -> list[
     return [{"model": name, "split": split, **classification_metrics(y, p, p)} for name, p in preds.items()]
 
 
+def recolor_tree_nodes(nodes) -> None:
+    """sklearn fills nodes orange/blue; repaint them leather (chaser loses) / pitch (chaser wins), same strength."""
+    for node in nodes:
+        box = node.get_bbox_patch()
+        if box is None or "class = " not in node.get_text():
+            continue
+        strength = 1 - min(box.get_facecolor()[:3])  # sklearn blends the class colour with white
+        base = to_rgb(PITCH if "chaser wins" in node.get_text() else LEATHER)
+        box.set_facecolor([1 - strength * (1 - c) for c in base])
+        if strength > 0.7:
+            node.set_color("white")
+
+
 def explain_tree(fmt: str, tree_pipeline: Pipeline) -> None:
     out = format_dir(FIGURES_DIR, fmt)
     prep, tree = tree_pipeline["prep"], tree_pipeline["model"]
     names = list(prep.get_feature_names_out())
 
     fig, ax = plt.subplots(figsize=(22, 9))
-    plot_tree(tree, feature_names=names, class_names=["chaser loses", "chaser wins"], max_depth=3,
-              filled=True, rounded=True, fontsize=8, impurity=False, proportion=True, ax=ax)
+    nodes = plot_tree(tree, feature_names=names, class_names=["chaser loses", "chaser wins"], max_depth=3,
+                      filled=True, rounded=True, fontsize=8, impurity=False, proportion=True, ax=ax)
+    recolor_tree_nodes(nodes)
     ax.set_title(f"{fmt} decision tree for chasing-team win (top 3 levels)")
     fig.savefig(out / "taskB_tree.png", dpi=110, bbox_inches="tight")
     plt.close(fig)
@@ -83,8 +99,9 @@ def plot_test_curves(fmt: str, fitted: dict, test: pd.DataFrame) -> None:
     fig, axes = plt.subplots(1, len(fitted) + 1, figsize=(5 * (len(fitted) + 1), 4.5))
     for ax, (name, model) in zip(axes, fitted.items()):
         ConfusionMatrixDisplay.from_estimator(model, test[FEATURES], test[TARGET_B], ax=ax, colorbar=False,
-                                              display_labels=["chaser lost", "chaser won"])
+                                              display_labels=["chaser lost", "chaser won"], cmap="scoreboard")
         ax.set_title(f"{fmt} {name}")
+        ax.grid(False)  # the style's grid would cut through the matrix cells
         RocCurveDisplay.from_estimator(model, test[FEATURES], test[TARGET_B], ax=axes[-1], name=name)
     axes[-1].plot([0, 1], [0, 1], "k--", lw=1)
     axes[-1].set_title("ROC curves (test)")

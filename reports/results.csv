@@ -125,6 +125,8 @@ KNN Regressor,test,20,"{'model__n_neighbors': 31, 'model__weights': 'distance'}"
 KNN Regressor,test,30,"{'model__n_neighbors': 31, 'model__weights': 'distance'}",29.45608379580337,37.47745298100156,0.6935489295295646,ODI,A,,,,,
 KNN Regressor,test,40,"{'model__n_neighbors': 31, 'model__weights': 'distance'}",19.01859862115628,24.23947381597193,0.8391157353557963,ODI,A,,,,,
 KNN Regressor,test,all,"{'model__n_neighbors': 31, 'model__weights': 'distance'}",34.166661867025134,45.2131443432304,0.5433355606718646,ODI,A,,,,,
+KNN similar situations (k=15),test,all,,18.78894712643678,24.524818737344763,0.7271446060097838,T20,C,0.6813587871982033,,,,
+KNN similar situations (k=20),test,all,,33.40184501845019,44.3504614602184,0.560595947435294,ODI,C,0.630461922596754,,,,
 Majority-class baseline,valid,,,,,,T20,B,0.4896755162241888,0.4896755162241888,1.0,0.6574257425742575,0.5
 Always-chaser-wins baseline,valid,,,,,,T20,B,0.4896755162241888,0.4896755162241888,1.0,0.6574257425742575,0.5
 Toss-winner-wins baseline,valid,,,,,,T20,B,0.4985250737463126,0.4896373056994819,0.5692771084337349,0.5264623955431755,0.499956473292012
@@ -149,5 +151,3 @@ KNN,valid,,"{'model__metric': 'manhattan', 'model__n_neighbors': 151, 'model__we
 KNN,test,,"{'model__metric': 'manhattan', 'model__n_neighbors': 151, 'model__weights': 'distance'}",,,,ODI,B,0.71875,0.7083333333333334,0.723404255319149,0.7157894736842105,0.7571645679548415
 Logistic Regression,valid,,{'model__C': 10},,,,ODI,B,0.6764705882352942,0.75,0.75,0.75,0.7916666666666667
 Logistic Regression,test,,{'model__C': 10},,,,ODI,B,0.703125,0.6989247311827957,0.6914893617021277,0.6951871657754011,0.7700825010855405
-KNN similar situations (k=15),test,all,,18.78894712643678,24.524818737344763,0.7271446060097838,T20,C,0.6813587871982033,,,,
-KNN similar situations (k=20),test,all,,33.40184501845019,44.3504614602184,0.560595947435294,ODI,C,0.630461922596754,,,,

@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
 
+import plot_style  # noqa: F401  (Scoreboard chart theme)
 from config import FIGURES_DIR, FORMATS, PROCESSED_DIR, format_dir
 
 
@@ -74,7 +75,7 @@ def eda_format(fmt: str, m: pd.DataFrame, balls: pd.DataFrame) -> None:
     n = cp["checkpoint_over"].nunique()
     fig, axes = plt.subplots(1, n, figsize=(6.7 * n, 6))
     for ax, (over, g) in zip(axes, cp.groupby("checkpoint_over")):
-        sns.heatmap(g[cols].corr(), annot=True, fmt=".2f", cmap="coolwarm", vmin=-1, vmax=1, ax=ax, cbar=False,
+        sns.heatmap(g[cols].corr(), annot=True, fmt=".2f", cmap="scoreboard_div", vmin=-1, vmax=1, ax=ax, cbar=False,
                     annot_kws={"size": 7})
         ax.set_title(f"Checkpoint: after over {over}")
     save(fig, out / "eda_6_correlation.png")

@@ -1,11 +1,7 @@
-pandas
-numpy
-scikit-learn
-matplotlib
-seaborn
-plotly
-joblib
-streamlit
-pytest
-jupyter
-requests
+# Runtime for the web API (Vercel installs this file). Versions match the ones the models in models/ were saved with.
+# Full local setup (pipeline, Streamlit app, notebooks, tests): pip install -r requirements-dev.txt
+fastapi==0.122.1
+pandas==2.3.3
+numpy==2.4.2
+scikit-learn==1.9.1
+joblib==1.6.0

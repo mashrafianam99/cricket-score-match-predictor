@@ -6,14 +6,14 @@ University AI project. Machine learning on historical men's cricket — **T20** 
 2. **Task B – Match outcome at the innings break** (does the chasing team win?) — **Decision Tree**, compared with KNN and Logistic Regression.
 3. **Task C – Similar historical situations** — **KNN** nearest neighbours, showing how those matches ended.
 
-Each format has its own models (a 50-over total is a different quantity from a 20-over one). A Streamlit app with a T20/ODI switch puts it all together; it works on desktop and phone screens. Full spec: `cricket-score-match-predictor.md`.
+Each format has its own models (a 50-over total is a different quantity from a 20-over one). Two front ends use the same models: a **Streamlit app** (local) and a **web version** (FastAPI + static page, deployable to Vercel). Both have a T20/ODI switch, light and dark themes, bundled fonts (work offline) and phone layouts. Full spec: `cricket-score-match-predictor.md`.
 
 ## Setup and run
 
 Python 3.10+ (tested on 3.13).
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-dev.txt   # requirements.txt alone is the slim web-API runtime
 
 cd src
 python download.py          # Cricsheet IPL, BPL, T20I, ODI zips -> data/raw/<competition>/
@@ -26,9 +26,12 @@ python train_tree.py        # Task B -> models/<fmt>/win_*.joblib, reports/tree_
 python train_knn.py         # Task C -> models/<fmt>/similar_situations.joblib
 cd ..
 
-pytest                                 # leakage tests + app smoke tests (both formats)
-streamlit run app/streamlit_app.py
+pytest                                 # leakage tests, app smoke tests, API tests (both formats)
+streamlit run app/streamlit_app.py     # Streamlit app
+uvicorn index:app --reload             # web version at http://127.0.0.1:8000
 ```
+
+Notebooks: `notebooks/01_eda.ipynb` and `notebooks/02_modeling.ipynb` walk through the data, results and saved charts (set `REGENERATE = True` to re-run the scripts).
 
 If a download fails, put the zips from https://cricsheet.org/downloads/ (`ipl_male_json.zip`, `bpl_male_json.zip`, `t20s_male_json.zip`, `odis_male_json.zip`) into `data/raw/` yourself and run `download.py` again (it unzips existing files). After changing code in `src/`, restart the Streamlit server (it does not reload imported modules).
 
@@ -44,8 +47,16 @@ If a download fails, put the zips from https://cricsheet.org/downloads/ (`ipl_ma
 | `src/evaluate.py` | Time split, GroupKFold tuning, metrics, `reports/results.csv` (with `format` column), k-curve plots |
 | `src/train_regression.py` / `train_tree.py` / `train_knn.py` | Tasks A / B / C, looped over both formats |
 | `src/predict.py` | Loads one format's models; predictions, tree decision path, nearest situations |
-| `app/streamlit_app.py` | Format switch + tabs: Score, Win chance, Similar, Analysis |
-| `tests/` | Leakage tests, checkpoint counting (T20 and ODI), app smoke tests for every competition |
+| `src/plot_style.py` | Matplotlib theme for every chart (Scoreboard colours, cream background) |
+| `app/streamlit_app.py`, `app/ui.py` | Streamlit app: format switch + tabs Score, Win chance, Similar, Analysis; light/dark CSS |
+| `index.py` | Web API (`/api/meta`, `/api/score`, `/api/similar`, `/api/win`, `/api/analysis`, `/api/figure/...`; docs at `/api/docs`) |
+| `public/` | Web front end (HTML/CSS/JS, same design as the Streamlit app) and bundled fonts |
+| `notebooks/` | EDA and modeling walkthroughs (executed, with outputs) |
+| `tests/` | Leakage tests, checkpoint counting (T20 and ODI), app smoke tests for every competition, API tests |
+
+### Deploying the web version (Vercel)
+
+Streamlit needs a long-running server, so Vercel hosts the web version instead: `index.py` runs as a Python function, `public/` is served by the CDN. `requirements.txt` pins the library versions the models were saved with (scikit-learn 1.9.1, pandas 2.3.3, numpy 2.4.2); `.python-version` selects Python 3.13; `vercel.json` keeps the app, notebooks and tests out of the function bundle. The only data file it needs, `data/processed/matches_clean.csv` (1.8 MB), is committed. If you retrain with different library versions, update the pins before deploying.
 
 ## Data and scope
 

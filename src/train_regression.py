@@ -55,7 +55,7 @@ def plot_diagnostics(fmt: str, test: pd.DataFrame, pred: np.ndarray, results: pd
                      checkpoints: list[int]) -> None:
     out = format_dir(FIGURES_DIR, fmt)
     fig, ax = plt.subplots(1, 2, figsize=(12, 4.5))
-    ax[0].scatter(test[TARGET_A], pred, c=test["checkpoint_over"], cmap="viridis", s=12, alpha=0.7)
+    ax[0].scatter(test[TARGET_A], pred, c=test["checkpoint_over"], cmap="scoreboard", s=12, alpha=0.7)
     lims = [test[TARGET_A].min() - 5, test[TARGET_A].max() + 5]
     ax[0].plot(lims, lims, "k--", lw=1)
     ax[0].set(title=f"{fmt} Linear Regression: predicted vs actual (test)",

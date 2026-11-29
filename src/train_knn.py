@@ -16,6 +16,7 @@ import pandas as pd
 from sklearn.neighbors import NearestNeighbors
 from sklearn.preprocessing import StandardScaler
 
+from plot_style import LEATHER
 from config import FIGURES_DIR, FORMATS, MODELS_DIR, PROCESSED_DIR, format_dir
 from evaluate import regression_metrics, save_results, time_split
 from features import SIMILARITY_FEATURES, TARGET_A
@@ -64,7 +65,7 @@ def plot_k(fmt: str, curve: pd.DataFrame, best_k: int) -> None:
     fig, ax = plt.subplots(1, 2, figsize=(12, 4))
     ax[0].plot(curve["k"], curve["rmse"], marker="o")
     ax[0].set(title=f"{fmt} similar situations: final-score RMSE vs k (validation)", xlabel="k", ylabel="RMSE (runs)")
-    ax[1].plot(curve["k"], curve["accuracy"], marker="o", color="tab:orange")
+    ax[1].plot(curve["k"], curve["accuracy"], marker="o", color=LEATHER)
     ax[1].set(title="Neighbours' majority result: accuracy vs k (validation)", xlabel="k", ylabel="accuracy")
     for a in ax:
         a.axvline(best_k, color="grey", linestyle="--", label=f"chosen k = {best_k}")

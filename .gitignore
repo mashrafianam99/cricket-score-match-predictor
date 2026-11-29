@@ -1,6 +1,8 @@
 # Cricsheet downloads and derived tables: ~1.1 GB, regenerate with the pipeline in README
 data/raw/
-data/processed/
+data/processed/*
+# ...except the 1.8 MB match table the web app reads
+!data/processed/matches_clean.csv
 
 # Python / test caches
 __pycache__/

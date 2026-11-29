@@ -1,0 +1,8 @@
+# Only data/processed/matches_clean.csv is needed online; the rest is ~1.1 GB of pipeline data.
+data/raw/
+data/processed/*
+!data/processed/matches_clean.csv
+.venv/
+__pycache__/
+.pytest_cache/
+.playwright-mcp/

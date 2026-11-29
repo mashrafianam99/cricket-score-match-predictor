@@ -45,6 +45,18 @@ def load_all(fmt: str) -> dict:
     }
 
 
+def recent_teams(matches: pd.DataFrame, competition: str) -> list[str]:
+    """Teams that played in the competition's last two seasons (current names)."""
+    m = matches[matches["competition"] == competition]
+    recent = m[m["season"] >= sorted(m["season"].unique())[-2]]
+    return sorted(set(recent["team1"]) | set(recent["team2"]))
+
+
+def venues(matches: pd.DataFrame, competition: str) -> list[str]:
+    """Venues of the competition, most-used first."""
+    return list(matches[matches["competition"] == competition]["venue"].value_counts().index)
+
+
 def _stat(ctx: dict, name: str, key: str, fallback: float) -> float:
     return ctx["stats"][name].get(key, fallback)
 

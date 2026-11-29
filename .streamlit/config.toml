@@ -1,17 +1,64 @@
 # "Scoreboard" theme: cricket-whites cream, pitch green, leather-ball red accent (used in app/ui.py CSS).
+# Light and dark palettes: the app follows the viewer's system setting (switchable in the ⋮ menu → Settings).
+# Fonts are bundled in app/static/fonts (Fontsource, SIL Open Font License) so the app works offline.
+[server]
+enableStaticServing = true
+
 [theme]
-base = "light"
+font = "Inter"
+headingFont = "Barlow Condensed"
+codeFont = "JetBrains Mono"
+baseRadius = "10px"
+showWidgetBorder = true
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-400-normal.woff2"
+weight = "400"
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-500-normal.woff2"
+weight = "500"
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-600-normal.woff2"
+weight = "600"
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/inter-latin-700-normal.woff2"
+weight = "700"
+[[theme.fontFaces]]
+family = "Barlow Condensed"
+url = "app/static/fonts/barlow-condensed-latin-600-normal.woff2"
+weight = "600"
+[[theme.fontFaces]]
+family = "Barlow Condensed"
+url = "app/static/fonts/barlow-condensed-latin-700-normal.woff2"
+weight = "700"
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/jetbrains-mono-latin-400-normal.woff2"
+weight = "400"
+[[theme.fontFaces]]
+family = "JetBrains Mono"
+url = "app/static/fonts/jetbrains-mono-latin-500-normal.woff2"
+weight = "500"
+
+[theme.light]
 primaryColor = "#1E6B47"
 backgroundColor = "#F6F4EE"
 secondaryBackgroundColor = "#ECE8DD"
 textColor = "#1C2B25"
 borderColor = "#DCD6C8"
 linkColor = "#1E6B47"
-baseRadius = "10px"
-showWidgetBorder = true
-font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-headingFont = "Barlow Condensed:https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap"
-codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+
+[theme.dark]
+primaryColor = "#4FBF86"
+backgroundColor = "#0E1512"
+secondaryBackgroundColor = "#17221D"
+textColor = "#E8EDE9"
+borderColor = "#2A3832"
+linkColor = "#6FD3A0"
 
 [client]
 toolbarMode = "minimal"

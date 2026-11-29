@@ -10,6 +10,7 @@ from sklearn.metrics import (accuracy_score, f1_score, mean_absolute_error, mean
                              precision_score, r2_score, recall_score, roc_auc_score)
 from sklearn.model_selection import GridSearchCV, GroupKFold
 
+import plot_style  # noqa: F401  (Scoreboard chart theme)
 from config import RESULTS_CSV, TEST_SEASONS, TRAIN_END_SEASON, VALID_SEASONS
 
 N_FOLDS = 5

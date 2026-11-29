@@ -8,6 +8,7 @@ APP_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP_DIR.parent / "src"))
 sys.path.insert(0, str(APP_DIR))
 
+import predict  # noqa: E402
 import ui  # noqa: E402
 from config import FIGURES_DIR, FORMATS, ROOT  # noqa: E402
 from predict import (load_all, predict_score, predict_win, score_features, similar_situations,  # noqa: E402
@@ -64,14 +65,11 @@ def key(name: str) -> str:
 
 
 def recent_teams(competition: str) -> list[str]:
-    """Teams that played in the competition's last two seasons (current names)."""
-    m = matches[matches["competition"] == competition]
-    recent = m[m["season"] >= sorted(m["season"].unique())[-2]]
-    return sorted(set(recent["team1"]) | set(recent["team2"]))
+    return predict.recent_teams(matches, competition)
 
 
 def venues(competition: str) -> list[str]:
-    return list(matches[matches["competition"] == competition]["venue"].value_counts().index)
+    return predict.venues(matches, competition)
 
 
 def chart_caption(path: Path) -> str:
