@@ -51,11 +51,22 @@ function syncScoreForm() {
   const teams = m.competitions[c].teams;
   setOptions(fScore.batting, teams);
   setOptions(fScore.bowling, teams.filter((t) => t !== fScore.batting.value));
-  // last-5 values can't exceed the totals
-  fScore.runs_last_5.max = fScore.runs.value;
-  fScore.wickets_last_5.max = fScore.wickets.value;
-  if (+fScore.runs_last_5.value > +fScore.runs.value) fScore.runs_last_5.value = fScore.runs.value;
-  if (+fScore.wickets_last_5.value > +fScore.wickets.value) fScore.wickets_last_5.value = fScore.wickets.value;
+  clampLastFive();
+}
+
+function clampLastFive() {
+  // last-5 values can't exceed the totals; runs while typing, so the API never sees e.g. 20 runs with 45 in the last 5
+  for (const [total, last5] of [[fScore.runs, fScore.runs_last_5], [fScore.wickets, fScore.wickets_last_5]]) {
+    if (total.value === "" || !total.checkValidity()) continue;
+    last5.max = total.value;
+    if (+last5.value > +total.value) last5.value = total.value;
+  }
+}
+
+function checkOvers() {
+  // 18.3 = 18 overs and 3 balls, so the digit after the dot can only be 0-5 (the API checks this too)
+  const balls = Math.round((+fWin.overs.value * 10) % 10);
+  fWin.overs.setCustomValidity(balls > 5 ? "the part after the dot is balls, 0–5 (18.3 = 18 overs and 3 balls)" : "");
 }
 
 function syncWinForm() {
@@ -93,8 +104,18 @@ function formValues(form) {
   return Object.fromEntries(new FormData(form).entries());
 }
 
-function validNumbers(form) {
-  return [...form.querySelectorAll("input[type=number]")].every((i) => i.value !== "" && i.checkValidity());
+function checkInputs(form, result) {
+  // On a bad field: say which one and why, and dim the result (it no longer matches the inputs).
+  const bad = [...form.querySelectorAll("input[type=number]")].find((i) => i.value === "" || !i.checkValidity());
+  const box = form.querySelector(".form-error");
+  result.classList.toggle("loading", Boolean(bad));
+  if (!bad) {
+    box.textContent = "";
+    return true;
+  }
+  const label = bad.closest("label").firstChild.textContent.trim();
+  box.textContent = `${label}: ${bad.value === "" ? "enter a number" : bad.validationMessage}`;
+  return false;
 }
 
 // ---------- renderers (ported from app/ui.py) ----------
@@ -171,7 +192,7 @@ function table(columns, rows) {
 
 // ---------- data refresh ----------
 async function refreshScore() {
-  if (!validNumbers(fScore)) return;
+  if (!checkInputs(fScore, $("#score-board"))) return;
   const seq = ++state.seq.score;
   const v = formValues(fScore);
   const params = { fmt: state.fmt, ...v };
@@ -222,7 +243,8 @@ function renderSimilar(sim, v) {
 }
 
 async function refreshWin() {
-  if (!validNumbers(fWin)) return;
+  checkOvers();
+  if (!checkInputs(fWin, $("#win-board"))) return;
   const seq = ++state.seq.win;
   const v = formValues(fWin);
   const m = state.meta[state.fmt];
@@ -335,7 +357,11 @@ fScore.addEventListener("change", (e) => {
   if (["competition", "batting", "runs", "wickets"].includes(e.target.name)) syncScoreForm();
   scoreLater();
 });
-fScore.addEventListener("input", (e) => { if (e.target.type === "number") scoreLater(); });
+fScore.addEventListener("input", (e) => {
+  if (e.target.type !== "number") return;
+  clampLastFive();
+  scoreLater();
+});
 fWin.addEventListener("change", (e) => {
   if (["competition", "batting_first", "chasing"].includes(e.target.name)) syncWinForm();
   winLater();
